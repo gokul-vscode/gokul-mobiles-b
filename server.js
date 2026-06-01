@@ -13,34 +13,47 @@ const orderRoutes = require("./routes/orderRoutes");
 
 const app = express();
 
-/* MIDDLEWARE */
+/* =========================
+   MIDDLEWARE
+========================= */
 
 app.use(cors());
 app.use(express.json());
 
-/* ROUTES */
+/* =========================
+   ROUTES
+========================= */
 
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 
+/* =========================
+   HOME ROUTE
+========================= */
+
 app.get("/", (req, res) => {
   res.send("Backend Running 🚀");
 });
 
+/* =========================
+   START SERVER
+========================= */
+
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
+  try {
+    await connectDB();
 
-  await connectDB();
-
-  app.listen(PORT, () => {
-
-    console.log(`Server running on port ${PORT}`);
-
-  });
-
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("❌ Server startup failed:", error.message);
+    process.exit(1);
+  }
 };
 
 startServer();
